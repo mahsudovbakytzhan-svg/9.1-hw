@@ -1,0 +1,43 @@
+.cube-face{
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid black;
+  line-height: 100px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 20px;
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+.cube-face.front  { transform: translateZ(50px);background-color: blue; }
+.cube-face.back   { transform: rotateY(180deg) translateZ(50px);background-color: royalblue; }
+.cube-face.right  { transform: rotateY(90deg) translateZ(50px);background-color: lightskyblue; }
+.cube-face.left   { transform: rotateY(-90deg) translateZ(50px); background-color: dodgerblue; }
+.cube-face.top    { transform: rotateX(90deg) translateZ(50px); background-color: dodgerblue;}
+.cube-face.bottom { transform: rotateX(-90deg) translateZ(50px);background-color: mediumblue; }
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+
+.animation-conteiner{
+  width: 200px;
+  height: 200px;
+  position: relative;
+  margin: 100px auto;
+  perspective: 800px;
+}
+
+
+
+
+
+.cube{
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: rotateCube 5s infinite linear;
+}
